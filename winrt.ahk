@@ -1,4 +1,4 @@
-#Requires AutoHotkey v2.1-alpha.19
+#Requires AutoHotkey v2.1-alpha.30
 
 #include rtmetadata.ahk
 #include rtinterface.ahk

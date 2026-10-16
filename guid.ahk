@@ -1,5 +1,5 @@
 struct GUID {
-    ptr : 16
+    d1 : Int64, d2 : Int64
     
     static Call(a?) {
         if !IsSet(a)

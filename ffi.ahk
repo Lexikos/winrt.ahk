@@ -93,7 +93,7 @@ class NumberTypeInfo extends BasicTypeInfo {
 }
 
 struct RtBoolean extends ValueType {
-    v : u8
+    v : UInt8
     __value {
         get => this.v
         set => this.v := !!value
@@ -101,7 +101,7 @@ struct RtBoolean extends ValueType {
 }
 
 struct RtChar16 extends ValueType {
-    v : u16
+    v : UInt16
     __value {
         get => Chr(this.v)
         set => this.v := Ord(value)

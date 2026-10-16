@@ -61,7 +61,7 @@ _rt_CreateEnumWrapper(t) {
     if (valueField := fields.RemoveAt(1)).flags != 0x601 ; Private | SpecialName | RTSpecialName
         throw Error("Unexpected field #1 for " t.Name)
     def '__basicType', valueField.Type
-    static validTypeMap := Map('Int32', 'i32', 'UInt32', 'u32')
+    static validTypeMap := Map('Int32', Int32, 'UInt32', UInt32)
     ; n is the actual value of the enum (must be defined before constructing any).
     DefineProp w.Prototype, 'n', {type: validTypeMap[valueField.Type.Name]}
     DefineProp w.Prototype, '__map', {value: items}

@@ -1,4 +1,4 @@
-#Requires AutoHotkey v2.1-alpha.19
+#Requires AutoHotkey v2.1-alpha.30
 
 #include guid.ahk
 #include CorSig.ahk
@@ -198,7 +198,7 @@ class mdModule {
 }
 
 class mdToken {
-    t : u32
+    t : UInt32
     __new(value := 0) {
         this.t := value
     }
@@ -284,7 +284,7 @@ class mdNameBuffer extends Buffer {
 
 class mdBufferlike {
     ptr : IntPtr
-    size : u32
+    size : UInt32
 }
 
 class mdSignature extends mdBufferlike {
