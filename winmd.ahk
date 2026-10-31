@@ -457,8 +457,7 @@ class mdSignatureDecoder {
     }
     
     MakeArray(t, rank := 1, size := [unset], lbound := [unset]) {
-        ; @Debug-Breakpoint
-        throw Error("Not implemented")
+        return mdModifier.Array(t, size, lbound)
     }
     
     MakeGenericInst(baseType, types) {
@@ -484,6 +483,19 @@ class mdModifier {
     }
     class Ref extends mdModifier {
         ToString() => String(this.t) '&'
+    }
+    class Array extends mdModifier {
+        __new(t, size, lbound) {
+            super.__new(t)
+            this.ArraySize := size
+            this.LBound := lbound
+        }
+        ToString() {
+            s := ''
+            for size in this.ArraySize
+                s .= ',' size
+            return String(this.t) '[' SubStr(s, 2) ']'
+        }
     }
 }
 
@@ -528,14 +540,11 @@ mdGetFieldConstant(mdi, field) {
     ComCall(GetBlob, mdt, "uint", value, "uint*", &ndata:=0, "ptr*", &pdata:=0)
     ComCall(GetColumn, mdt, "uint", tabConstant, "uint", colType, "uint", i, "uint*", &value:=0)
     ; Type must be one of the basic element types (2..14) or CLASS (18) with value 0.
-    ; WinRT only uses constants for enums, always I4 (8) or U4 (9).
+    ; WinRT only uses constants for enums, always I4 (8) or U4 (9), but Win32metadata uses more.
+    static NumTypes := [unset, "char", unset, "char", "uchar", "short", "ushort", "int", "uint", "int64", "uint64", "float", "double"]
+    if NumTypes.Has(value)
+        return NumGet(pdata, NumTypes[value])
     switch value {
-        ; List types used in WinRT first.
-        case 8: return NumGet(pdata, "int")
-        case 9: return NumGet(pdata, "uint")
-        ; Types used in Win32metadata:
-        case 5: return NumGet(pdata, "uchar")
-        case 6: return NumGet(pdata, "short")
         case 14: return StrGet(pdata, ndata//2, "UTF-16")
     }
     throw Error("Constant type not handled",, value)
