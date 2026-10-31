@@ -36,6 +36,7 @@ class mdModule {
     EnumFields(td)                  => mdEnumerator(20, this, "uint", mdTokenVerifyType(td, 0x02))
     EnumFieldsWithName(td, name)    => mdEnumerator(21, this, "uint", mdTokenVerifyType(td, 0x02), "wstr", name)
     EnumParams(md)                  => mdEnumerator(22, this, "uint", mdTokenVerifyType(md, 0x06))
+    EnumMemberRefs(tk)              => mdEnumerator(23, this, "uint", mdTokenVerifyType(tk, 1,2,6,0x1A))
     /**
      * @param {mdToken|Integer} tk Token of the object whose attributes are to be enumerated, or 0 for all.
      * @param {mdToken|Integer} tCtor If td is 0 or tCtor is 0, attributes are not filtered by type; otherwise,
@@ -113,6 +114,26 @@ class mdModule {
             parent: mdToken(tkParent),
             sig: sig,
             t: mr
+        }
+    }
+    
+    GetModuleRefProps(mr) {
+        namebuf := mdNameBuffer()
+        ComCall(42, this, "uint", mdTokenVerifyType(mr, 0x1a)
+            , "ptr", namebuf, "uint", namebuf.size//2, "uint*", &namelen:=0)
+        return namebuf.ToString(namelen)
+    }
+    
+    GetPinvokeMap(t) { ; This represents DllImport attributes.
+        namebuf := mdNameBuffer()
+        ComCall(48, this, "uint", mdTokenVerifyType(t, 0x04, 0x06), "uint*", &flags:=0
+            , "ptr", namebuf, "uint", namebuf.size//2, "uint*", &namelen:=0
+            , "uint*", &tkDll:=0)
+        return {
+            flags: flags, ; PInvokeAttributes defined in ECMA-335
+            dll: this.GetModuleRefProps(tkDll),
+            name: namebuf.ToString(namelen),
+            t: t
         }
     }
     
