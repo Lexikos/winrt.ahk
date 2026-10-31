@@ -22,6 +22,7 @@ struct GUID {
     
     static __new() {
         DefineProp this.Prototype, 'ToString', {call: GuidToString}
+        DefineProp this.Prototype, '__str', {get: GuidToString} ; For display in a debugger.
     }
 }
 
