@@ -27,7 +27,7 @@ class OverloadedFunc {
     }
     Call(p*) {
         if (f := this.m.get(p.Length, 0))
-            return f(p*)
+            return (f(p*)?)
         else
             throw Error(Format('Overloaded function "{}" does not accept {} parameters.'
                 , this.Name, p.Length), -1)
