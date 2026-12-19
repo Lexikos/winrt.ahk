@@ -312,10 +312,11 @@ _rt_call(fc, iid, fri, args*) {
         (iid) && args[1] := ComObjQuery(args[1], iid)
         (fri) && args.Push(&retval := fri[1]?)
         fc(args*)
-        if fri
-            return (retval?)
+        return fri ? (retval?) : (blank_unset()?)
     } catch OSError as e {
         _rt_rethrow(fc, e)
+    }
+    blank_unset(){
     }
 }
 
