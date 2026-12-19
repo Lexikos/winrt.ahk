@@ -198,6 +198,9 @@ _rt_ObjectGetValue(wclass, this) {
     ; IInspectable::GetRuntimeClassName
     hr := ComCall(4, this, 'ptr*', &hcls:=0, 'int')
     if hr >= 0 {
+        if !hcls ; Null HSTRING == ""
+            ; This happens with, for instance, CommandBarFlyout.Closed's parameters.
+            return this
         cls := HStringRet(hcls)
         if cls !== this.__Class {
             ; Do not rebase 'this' as it would break any future __value assignments (if in a struct).
