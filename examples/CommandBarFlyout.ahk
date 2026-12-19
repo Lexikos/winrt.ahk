@@ -28,17 +28,20 @@ XamlAppLaunched() {
         e.Cancel := true
     })
     
-    ; Add sample item #1.
+    ; Add sample item #1, with a bitmap icon.
     btn := WinRT('Microsoft.UI.Xaml.Controls.AppBarButton')()
     btn.Label := "Hello"
-    btn.Icon := WinRT('Microsoft.UI.Xaml.Controls.SymbolIcon')('Setting')
+    icon := WinRT('Microsoft.UI.Xaml.Controls.BitmapIcon')()
+    icon.ShowAsMonochrome := false ; By default, color is stripped out.
+    icon.UriSource := WinRT('Windows.Foundation.Uri')("file:///" A_ScriptDir "/sample.png")
+    btn.Icon := icon
     btn.KeyboardAcceleratorTextOverride := "🔑" ; Fake accelerator (just for display).
     btn.add_Click((btn, *) {
         MsgBox "Clicked"
     })
     cbf.SecondaryCommands.Append(btn)
     
-    ; Add sample item #2.
+    ; Add sample item #2, with a symbol icon.
     btn := WinRT('Microsoft.UI.Xaml.Controls.AppBarButton')()
     btn.Label := "Goodbye"
     btn.Icon := WinRT('Microsoft.UI.Xaml.Controls.SymbolIcon')('Home')
