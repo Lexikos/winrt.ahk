@@ -208,6 +208,21 @@ class mdModule {
     
     ;#endregion
 
+    ;#region IMetaDataAssemblyImport methods
+    
+    GetAssemblyRefName(tkAsm) {
+        namebuf := mdNameBuffer()
+        ; mdai : IMetaDataAssemblyImport
+        mdai := ComObjQuery(this.ptr, "{EE62470B-E94B-424e-9B7C-2F00C9249F93}")
+        ; GetAssemblyRefProps
+        ComCall(4, mdai , "uint", mdTokenVerifyType(tkAsm, 0x23), "ptr", 0, "ptr", 0
+            , "ptr", namebuf, "uint", namebuf.Size//2, "uint*", &namelen:=0
+            , "ptr", 0, "ptr", 0, "ptr", 0, "ptr", 0)
+        return StrGet(namebuf, namelen, "UTF-16")
+    }
+    
+    ;#endregion
+    
     Name {
         get {
             namebuf := mdNameBuffer()
